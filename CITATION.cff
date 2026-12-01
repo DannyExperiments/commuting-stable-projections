@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite the manuscript using these details."
+title: "An unstable product of commuting stable projections"
+type: software
+authors:
+  - name: DannyExperiments
+preferred-citation:
+  type: article
+  title: "An unstable product of commuting stable projections"
+  authors:
+    - name: DannyExperiments
+repository-code: "https://github.com/DannyExperiments/commuting-stable-projections"

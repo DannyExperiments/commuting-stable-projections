@@ -1,0 +1,4 @@
+n=2: 16 tensor basis vectors, 4 product-state tests passed
+n=3: 36 tensor basis vectors, 9 product-state tests passed
+n=5: 100 tensor basis vectors, 25 product-state tests passed
+n=10: 400 tensor basis vectors, 100 product-state tests passed

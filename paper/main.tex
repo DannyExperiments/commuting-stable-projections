@@ -1,0 +1,54 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<5><6><7><8> cmr8 <9> cmr9 <10><10.95> cmr10 <12><14.4><17.28><20.74><24.88> cmr12}{}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\title{An unstable product of commuting stable projections}
+\date{1 December 2026}
+\begin{document}
+\begin{abstract}
+A symmetric sign mask weights the flip on an infinite-dimensional tensor product. Its two stable symmetrizers commute, and their product has an unstable half-graph of expectations. This gives a negative answer to the product and commuting-meet questions.
+\end{abstract}
+\maketitle
+\section{Two commuting stable projections}
+
+Following Dueñez and Iovino \cite[Section~12, Q3--Q4]{source}, call an operator on \(H\otimes H\) stable if, for any two sequences of density operators \((\rho_i),(\sigma_j)\), the two iterated limits of \(\operatorname{Tr}((\rho_i\otimes\sigma_j)C)\) agree whenever both exist. We construct two stable commuting orthogonal projections whose product and meet violate this condition.
+
+\begin{theorem}
+On a tensor product of separable infinite-dimensional Hilbert spaces there are commuting stable orthogonal projections with unstable product.
+\end{theorem}
+
+\begin{proof}
+Identify both Hilbert spaces with the same \(H\), and write \(F(e\otimes f)=f\otimes e\). First let \(D\) be diagonal in the product of an orthonormal basis \((e_u)\), with bounded coefficients \(d_{uv}\). The matrix coefficients of two density operators give
+\[
+\operatorname{Tr}((\rho\otimes\sigma)FD)=\sum_{u,v}d_{uv}\rho_{uv}\sigma_{vu}.
+\]
+The identity follows by taking the diagonal entries of the trace-class product. Cauchy--Schwarz bounds the sum of absolute values by \(\|D\|\|\rho\|_2\|\sigma\|_2\), using the Hilbert--Schmidt norm. This pairing extends continuously and bilinearly to the two Hilbert--Schmidt spaces. It is separately weakly continuous there. A density operator has Hilbert--Schmidt norm at most one. Take weakly convergent subsequences of both sequences using weak sequential compactness of the Hilbert-space ball. Each iterated limit is unchanged by the subsequences when it exists, and separate weak continuity evaluates both orders at the pair of weak limits. Thus \(FD\) is stable.
+
+Label the basis of \(H\) as \(a_1,b_1,a_2,b_2,\ldots\). Let \(A\) project diagonally onto the closed span of \(a_i\otimes b_j\) and \(b_j\otimes a_i\) for \(i<j\). Then \(AF=FA\). Put \(W=2A-I\). The self-adjoint involutions \(F\) and \(FW\) commute, and
+\[
+P=\frac{I+F}{2},\qquad Q=\frac{I+FW}{2}
+\]
+are commuting orthogonal projections. The weighted flip calculation for \(D=I,W\) gives stability of \(P,Q\). Multiplication yields
+\[
+PQ=\tfrac14(I+F)(I+FW)=A(I+F)/2.
+\]
+On the product of the pure states at \(a_i,b_j\), the flip has zero diagonal expectation. Therefore the product expectation is \(\frac12\mathbf 1_{\{i<j\}}\). Taking \(j\) to infinity first gives \(1/2\). Taking \(i\) first gives \(0\). The meet of the commuting projections is their product, so the same pair answers both questions.
+\end{proof}
+
+\section{The finite blocks and their limit}
+
+On the span of \(a_i\otimes b_j,b_j\otimes a_i\), \(F\) exchanges the two coordinates. For \(i<j\), both projections use the symmetric line. For \(i\ge j\), \(P\) uses the symmetric line and \(Q\) the antisymmetric line, giving zero product. These two cases make a strict staircase on the product-state grid. The infinite sequences in the theorem are needed to produce the incompatible iterated limits. The source already factors the unweighted flip through Hilbert--Schmidt space and gives a different unstable meet from noncommuting projections \cite[Sections~4 and~10]{source}.
+
+\section*{Verification and disclosure}
+The manuscript is a private candidate with AI-assisted preparation. The director's first mathematical pass and literature comparison are included with the source. The Lean file checks the doubled-projection and scaled product identities on each two-coordinate flip block. Finite replays serve as diagnostics. External peer review remains pending.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

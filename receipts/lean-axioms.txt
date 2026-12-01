@@ -1,0 +1,2 @@
+'flipBlockProjections' depends on axioms: [propext, Quot.sound]
+'flipBlockProduct' depends on axioms: [propext, Quot.sound]
